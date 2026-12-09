@@ -50,3 +50,17 @@ Svaret på frågan är inkopierat här under:
 Henok Goitom,4
 John Guidetti,0
 ```
+
+### 4. Instruktörer utan pass (subfråga)
+
+```sql
+SELECT name
+FROM instructor
+WHERE id NOT IN (SELECT instructor_id FROM workout_class);
+```
+
+Svaret på frågan är inkopierat här under:
+
+```
+John Guidetti
+```
