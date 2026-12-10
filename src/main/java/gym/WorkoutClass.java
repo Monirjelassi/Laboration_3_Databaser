@@ -24,7 +24,7 @@ public class WorkoutClass {
     @Column(name = "max_spots", nullable = false)
     private Integer maxSpots;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(optional = false)
     @JoinColumn(name = "instructor_id", nullable = false)
     private Instructor instructor;
 

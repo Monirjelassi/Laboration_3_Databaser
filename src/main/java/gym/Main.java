@@ -7,6 +7,8 @@ import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceConfiguration;
 import org.hibernate.cfg.AvailableSettings;
 
+import java.util.List;
+
 public class Main {
     static void main() {
         HikariConfig hikariConfig = new HikariConfig();
@@ -26,6 +28,21 @@ public class Main {
             try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config)) {
                 WorkoutClassRepository repository = new WorkoutClassRepository(emf);
 
+                IO.println("Alla pass:");
+                List<WorkoutClass> workoutClasses = repository.findAll();
+                for (WorkoutClass workoutClass : workoutClasses) {
+                    IO.println(String.format("- %s, %s, %s, instruktör: %s",
+                            workoutClass.getName(), workoutClass.getWeekday(),
+                            workoutClass.getStartTime(), workoutClass.getInstructor().getName()));
+                }
+                IO.println();
+                IO.println("Pass på Måndagar");
+                List<WorkoutClass> mondayClasses = repository.findByWeekday("MONDAY");
+                for (WorkoutClass workoutClass : mondayClasses) {
+                    IO.println(String.format("- %s, %s, %s, instruktör: %s",
+                            workoutClass.getName(), workoutClass.getWeekday(),
+                            workoutClass.getStartTime(), workoutClass.getInstructor().getName()));
+                }
             }
         }
     }
