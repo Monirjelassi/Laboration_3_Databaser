@@ -63,9 +63,25 @@ public class Main {
                 IO.println();
                 IO.println("Hämtar passet med id " + newClass.getId() + ":");
                 WorkoutClass found = repository.findById(newClass.getId());
-                IO.println(String.format("- %s, %s, %s, instruktör: %s",
+                IO.println(String.format("- %s, %s, %s, platser: %s, instruktör: %s",
                         found.getName(), found.getWeekday(),
-                        found.getStartTime(), found.getInstructor().getName()));
+                        found.getStartTime(), found.getMaxSpots(), found.getInstructor().getName()));
+
+                IO.println();
+                IO.println("Uppdaterar passet:");
+                found.setName("Boxning Pro");
+                found.setMaxSpots(20);
+                WorkoutClass updated = repository.update(found);
+                IO.println(String.format("- %s, %s, %s, platser: %d",
+                        updated.getName(), updated.getWeekday(),
+                        updated.getStartTime(), updated.getMaxSpots()));
+
+                IO.println();
+                IO.println("Tar bort passet:");
+                boolean deleted = repository.delete(updated.getId());
+                IO.println("Passet borttaget: " + deleted);
+                WorkoutClass afterDelete = repository.findById(updated.getId());
+                IO.println("Finns passet kvar? " + (afterDelete != null));
             }
         }
     }
