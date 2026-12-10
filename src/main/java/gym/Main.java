@@ -7,6 +7,7 @@ import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceConfiguration;
 import org.hibernate.cfg.AvailableSettings;
 
+import java.time.LocalTime;
 import java.util.List;
 
 public class Main {
@@ -43,6 +44,28 @@ public class Main {
                             workoutClass.getName(), workoutClass.getWeekday(),
                             workoutClass.getStartTime(), workoutClass.getInstructor().getName()));
                 }
+
+                IO.println();
+                IO.println("Skapar nytt pass:");
+                Instructor instructor;
+                try (var em = emf.createEntityManager()) {
+                    instructor = em.find(Instructor.class, 1);
+                }
+                WorkoutClass newClass = new WorkoutClass();
+                newClass.setName("Boxning");
+                newClass.setWeekday("FRIDAY");
+                newClass.setStartTime(LocalTime.of(17, 0));
+                newClass.setMaxSpots(12);
+                newClass.setInstructor(instructor);
+                repository.create(newClass);
+                IO.println("Nytt pass skapat med id: " + newClass.getId());
+
+                IO.println();
+                IO.println("Hämtar passet med id " + newClass.getId() + ":");
+                WorkoutClass found = repository.findById(newClass.getId());
+                IO.println(String.format("- %s, %s, %s, instruktör: %s",
+                        found.getName(), found.getWeekday(),
+                        found.getStartTime(), found.getInstructor().getName()));
             }
         }
     }
